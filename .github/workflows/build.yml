@@ -11,8 +11,6 @@ jobs:
             valgrind: true
           - ruby: 3.4
             os: macos-latest
-          - ruby: 3.3
-            os: macos-15-intel
           - ruby: 3.2
             os: windows-latest
     runs-on: ${{ matrix.os }}
@@ -25,8 +23,6 @@ jobs:
           bundler-cache: true
       - if: ${{ runner.os != 'macOS' || runner.arch != 'X64' }}
         run: bundle exec rake vendor:platform
-      - if: ${{ runner.os == 'macOS' && runner.arch == 'X64' }}
-        run: brew install onnxruntime
       - run: bundle exec rake test
       - if: ${{ runner.os == 'macOS' }}
         run: ruby test/inference_session_test.rb --name test_providers_coreml
